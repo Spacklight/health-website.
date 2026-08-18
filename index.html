@@ -10,6 +10,7 @@
             --secondary-color: #F0F8FF; /* Alice Blue */
             --text-color: #333333;
             --accent-color: #FF7F50; /* Coral */
+            --error-color: #e74c3c;
         }
 
         * {
@@ -23,6 +24,126 @@
             background-color: var(--secondary-color);
             color: var(--text-color);
             line-height: 1.6;
+            /* Prevent scrolling while locked */
+            overflow: hidden; 
+        }
+
+        body.unlocked {
+            overflow: auto;
+        }
+
+        /* --- LOCK SCREEN STYLES --- */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #lock-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .lock-box h2 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .lock-box p {
+            color: #aaa;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .lock-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        .lock-btn:hover {
+            background-color: #247045;
+        }
+
+        .lock-btn:active {
+            transform: scale(0.98);
+        }
+
+        .lock-btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+
+        #error-msg {
+            color: var(--error-color);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            min-height: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #error-msg.visible {
+            opacity: 1;
+        }
+
+        /* --- MAIN WEBSITE STYLES (Initially Blurred/Hidden) --- */
+        #main-content {
+            filter: blur(8px);
+            pointer-events: none;
+            transition: filter 0.5s ease;
+        }
+
+        body.unlocked #main-content {
+            filter: blur(0);
+            pointer-events: auto;
         }
 
         header {
@@ -109,7 +230,7 @@
             border-radius: 8px;
         }
 
-        button {
+        button.tip-btn {
             background-color: var(--accent-color);
             color: white;
             border: none;
@@ -120,11 +241,11 @@
             transition: background-color 0.3s ease, transform 0.1s ease;
         }
 
-        button:hover {
+        button.tip-btn:hover {
             background-color: #ff6b3d;
         }
 
-        button:active {
+        button.tip-btn:active {
             transform: scale(0.98);
         }
 
@@ -137,50 +258,147 @@
         }
 
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
-            }
-            header p {
-                font-size: 1rem;
-            }
+            header h1 { font-size: 2rem; }
+            header p { font-size: 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>The Foundation of a Good Life</h1>
-        <p>Good health is not just the absence of disease; it is a state of complete physical, mental, and social well-being. Discover why prioritizing your health is the best investment you can make.</p>
-    </header>
+    <!-- LOCK SCREEN OVERLAY -->
+    <div id="lock-screen">
+        <div class="lock-box">
+            <h2>🔒 Protected Access</h2>
+            <p>Please enter the access password to view this website.</p>
+            <input type="password" id="password-input" class="lock-input" placeholder="Enter Password" autocomplete="off">
+            <button id="unlock-btn" class="lock-btn">Unlock Website</button>
+            <div id="error-msg">Invalid password. Please try again.</div>
+        </div>
+    </div>
 
-    <main>
-        <section class="card-container">
-            <div class="card">
-                <h2>🏃 Physical Vitality</h2>
-                <p>Maintaining physical health through regular exercise, balanced nutrition, and adequate sleep gives you the energy to pursue your passions, reduces the risk of chronic diseases, and improves your overall longevity.</p>
-            </div>
-            <div class="card">
-                <h2>🧠 Mental Clarity</h2>
-                <p>Physical and mental health are deeply connected. A healthy body supports a healthy mind, reducing stress, anxiety, and depression. Good health practices enhance cognitive function, focus, and emotional resilience.</p>
-            </div>
-            <div class="card">
-                <h2>🛡️ Preventative Care</h2>
-                <p>Investing in your health today prevents costly and painful medical issues tomorrow. Regular check-ups, a strong immune system, and healthy habits act as a shield against unforeseen health complications.</p>
-            </div>
-        </section>
+    <!-- MAIN WEBSITE CONTENT -->
+    <div id="main-content">
+        <header>
+            <h1>The Foundation of a Good Life</h1>
+            <p>Good health is not just the absence of disease; it is a state of complete physical, mental, and social well-being. Discover why prioritizing your health is the best investment you can make.</p>
+        </header>
 
-        <section class="interactive-section">
-            <h2>Daily Health Inspiration</h2>
-            <div id="tip-display">Click the button below to get a quick health tip!</div>
-            <button id="tip-btn">Get a Health Tip</button>
-        </section>
-    </main>
+        <main>
+            <section class="card-container">
+                <div class="card">
+                    <h2>🏃 Physical Vitality</h2>
+                    <p>Maintaining physical health through regular exercise, balanced nutrition, and adequate sleep gives you the energy to pursue your passions, reduces the risk of chronic diseases, and improves your overall longevity.</p>
+                </div>
+                <div class="card">
+                    <h2>🧠 Mental Clarity</h2>
+                    <p>Physical and mental health are deeply connected. A healthy body supports a healthy mind, reducing stress, anxiety, and depression. Good health practices enhance cognitive function, focus, and emotional resilience.</p>
+                </div>
+                <div class="card">
+                    <h2>🛡️ Preventative Care</h2>
+                    <p>Investing in your health today prevents costly and painful medical issues tomorrow. Regular check-ups, a strong immune system, and healthy habits act as a shield against unforeseen health complications.</p>
+                </div>
+            </section>
 
-    <footer>
-        <p>&copy; 2023 Health Awareness Project. Protected by Google Sheets Security.</p>
-    </footer>
+            <section class="interactive-section">
+                <h2>Daily Health Inspiration</h2>
+                <div id="tip-display">Click the button below to get a quick health tip!</div>
+                <button id="tip-btn" class="tip-btn">Get a Health Tip</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Health Awareness Project. Protected by Google Sheets Security.</p>
+        </footer>
+    </div>
 
     <script>
+        // --- CONFIGURATION ---
+        // Your Google Apps Script Web App URL
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyuukrz3iYanxQnMKLSlh15TJ3TLkvh2ZdBTn-xvS3bU2typiXTqIllB2rbeM3YnAzD/exec";
+
+        // --- DOM ELEMENTS ---
+        const lockScreen = document.getElementById('lock-screen');
+        const passwordInput = document.getElementById('password-input');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const errorMsg = document.getElementById('error-msg');
+        const body = document.body;
+
+        // --- SESSION CHECK ---
+        // If the user already unlocked the site in this browser session, skip the lock screen
+        if (sessionStorage.getItem('isUnlocked') === 'true') {
+            unlockSite();
+        }
+
+        // --- UNLOCK FUNCTION ---
+        function unlockSite() {
+            lockScreen.classList.add('hidden');
+            body.classList.add('unlocked');
+            sessionStorage.setItem('isUnlocked', 'true');
+        }
+
+        // --- AUTHENTICATION LOGIC ---
+        async function checkPassword() {
+            const password = passwordInput.value.trim();
+            
+            if (!password) {
+                showError("Please enter a password.");
+                return;
+            }
+
+            // UI Loading State
+            unlockBtn.disabled = true;
+            unlockBtn.textContent = "Verifying...";
+            errorMsg.classList.remove('visible');
+
+            try {
+                // We use 'text/plain' to avoid CORS preflight (OPTIONS) complications with Google Apps Script
+                const response = await fetch(GAS_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify({ password: password })
+                });
+
+                const data = await response.json();
+
+                if (data.status === "success") {
+                    unlockSite();
+                } else {
+                    showError("Invalid password. Please try again.");
+                    passwordInput.value = "";
+                    passwordInput.focus();
+                }
+            } catch (error) {
+                console.error("Authentication error:", error);
+                showError("Connection error. Please try again later.");
+            } finally {
+                // Reset UI State
+                unlockBtn.disabled = false;
+                unlockBtn.textContent = "Unlock Website";
+            }
+        }
+
+        function showError(message) {
+            errorMsg.textContent = message;
+            errorMsg.classList.add('visible');
+            // Simple shake animation for visual feedback
+            passwordInput.style.transform = "translateX(5px)";
+            setTimeout(() => { passwordInput.style.transform = "translateX(-5px)"; }, 100);
+            setTimeout(() => { passwordInput.style.transform = "translateX(0)"; }, 200);
+        }
+
+        // --- EVENT LISTENERS ---
+        unlockBtn.addEventListener('click', checkPassword);
+        
+        // Allow pressing "Enter" key to submit
+        passwordInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // --- EXISTING HEALTH TIP LOGIC ---
         const tips = [
             "Drink at least 8 glasses of water a day to keep your body hydrated and energized!",
             "Take a 10-minute walk after meals to aid digestion and regulate blood sugar levels.",
