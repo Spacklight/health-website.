@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Importance of Good Health</title>
+    <style>
+        :root {
+            --primary-color: #2E8B57; /* Sea Green */
+            --secondary-color: #F0F8FF; /* Alice Blue */
+            --text-color: #333333;
+            --accent-color: #FF7F50; /* Coral */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #3CB371);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: -2rem auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #555;
+        }
+
+        .interactive-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+        }
+
+        .interactive-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        #tip-display {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-color);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: #ff6b3d;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            background-color: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Foundation of a Good Life</h1>
+        <p>Good health is not just the absence of disease; it is a state of complete physical, mental, and social well-being. Discover why prioritizing your health is the best investment you can make.</p>
+    </header>
+
+    <main>
+        <section class="card-container">
+            <div class="card">
+                <h2>🏃 Physical Vitality</h2>
+                <p>Maintaining physical health through regular exercise, balanced nutrition, and adequate sleep gives you the energy to pursue your passions, reduces the risk of chronic diseases, and improves your overall longevity.</p>
+            </div>
+            <div class="card">
+                <h2>🧠 Mental Clarity</h2>
+                <p>Physical and mental health are deeply connected. A healthy body supports a healthy mind, reducing stress, anxiety, and depression. Good health practices enhance cognitive function, focus, and emotional resilience.</p>
+            </div>
+            <div class="card">
+                <h2>🛡️ Preventative Care</h2>
+                <p>Investing in your health today prevents costly and painful medical issues tomorrow. Regular check-ups, a strong immune system, and healthy habits act as a shield against unforeseen health complications.</p>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h2>Daily Health Inspiration</h2>
+            <div id="tip-display">Click the button below to get a quick health tip!</div>
+            <button id="tip-btn">Get a Health Tip</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Health Awareness Project. Protected by Google Sheets Security.</p>
+    </footer>
+
+    <script>
+        const tips = [
+            "Drink at least 8 glasses of water a day to keep your body hydrated and energized!",
+            "Take a 10-minute walk after meals to aid digestion and regulate blood sugar levels.",
+            "Aim for 7-9 hours of quality sleep every night to allow your brain and body to recover.",
+            "Practice the 20-20-20 rule: Every 20 minutes, look at something 20 feet away for 20 seconds to reduce eye strain.",
+            "Incorporate more leafy greens into your diet to boost your immune system and improve gut health.",
+            "Take 5 minutes each day to practice deep breathing or meditation to lower cortisol levels.",
+            "Stand up and stretch for 2 minutes every hour to improve circulation and prevent muscle stiffness."
+        ];
+
+        const tipDisplay = document.getElementById('tip-display');
+        const tipBtn = document.getElementById('tip-btn');
+
+        tipBtn.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * tips.length);
+            tipDisplay.textContent = tips[randomIndex];
+        });
+    </script>
+</body>
+</html>
